@@ -1,0 +1,7 @@
+# ignore everything other than specified
+*
+!LICENSE
+!README.md
+!.gitignore
+!compose.yaml
+!.env.example
