@@ -1,0 +1,27 @@
+name: adguardhome
+services:
+  adguardhome:
+    image: "adguard/adguardhome:${APP_ADGUARDHOME_IMAGE_TAG}"
+    container_name: adguardhome
+    restart: unless-stopped
+    # network_mode: host # uncomment and comment ports to use host network mode
+    ports: # comment entire ports section if using host network mode
+      - "${APP_ADGUARDHOME_EXTPORT_SETUPTCP}:3000/tcp" #AdGuard web first time setup (HTTP)
+      - "${APP_ADGUARDHOME_EXTPORT_HTTPTCP}:80/tcp" #AdGuard web console (HTTP)
+      - "${APP_ADGUARDHOME_EXTPORT_HTTPSTCP}:443/tcp" #AdGuard web console (HTTPS)
+      - "${APP_ADGUARDHOME_EXTPORT_HTTPSUDP}:443/udp" #AdGuard DNS-over-HTTPS service
+      - "${APP_ADGUARDHOME_EXTPORT_DNSTCP}:53/tcp" #AdGuard DNS service
+      - "${APP_ADGUARDHOME_EXTPORT_DNSUDP}:53/udp" #AdGuard DNS service
+      - "${APP_ADGUARDHOME_EXTPORT_DOTTCP}:853/tcp" #AdGuard DNS-over-TLS service
+      - "${APP_ADGUARDHOME_EXTPORT_DOTUDP}:853/udp" #AdGuard DNS-over-QUIC service
+      - "${APP_ADGUARDHOME_EXTPORT_DOQUDP}:784/ucp" #AdGuard DNS-over-QUIC service
+      - "${APP_ADGUARDHOME_EXTPORT_DHCPSUDP}:67/udp" #AdGuard DHCP service (bridge default does not account for dhcp broadcast)
+      - "${APP_ADGUARDHOME_EXTPORT_DHCPCTCP}:68/tcp" #AdGuard DHCP service (bridge default does not account for dhcp broadcast)
+      - "${APP_ADGUARDHOME_EXTPORT_DHCPCUDP}:68/udp" #AdGuard DHCP service (bridge default does not account for dhcp broadcast)
+      - "${APP_ADGUARDHOME_EXTPORT_DNSCRYPTTCP}:5443/tcp" #AdGuard DNSCrypt service
+      - "${APP_ADGUARDHOME_EXTPORT_DNSCRYPTUDP}:5443/udp" #AdGuard DNSCrypt service
+    volumes:
+      - /etc/localtime:/etc/localtime:ro # timezone
+      - "${APP_ADGUARDHOME_VOL_CERT}:/opt/adguardhome/certs:ro" # certificates
+      - "${APP_ADGUARDHOME_VOL_WORK}:/opt/adguardhome/work" # working directory
+      - "${APP_ADGUARDHOME_VOL_CONF}:/opt/adguardhome/conf" # configuration files
